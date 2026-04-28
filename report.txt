@@ -1,0 +1,65 @@
+Title: Secure Chat Application with End-to-End Encryption
+
+1. Objective:
+The objective of this project is to design and implement a secure real-time chat application that ensures privacy using End-to-End Encryption (E2EE). The system ensures that only the communicating users can read the messages, and the server cannot access plaintext data.
+
+2. Technologies Used:
+Python
+Flask
+Flask-SocketIO
+JavaScript (Web Crypto API)
+HTML/CSS
+
+3. System Architecture:
+The application follows a client-server architecture:
+
+Client Side:
+Generates RSA key pair
+Encrypts messages using AES
+Encrypts AES key using RSA public key
+Decrypts received messages
+
+Server Side:
+Relays encrypted messages
+Stores public keys
+Cannot read message content
+
+4. Encryption Workflow:
+User types a message
+Message is encrypted using AES (symmetric encryption)
+AES key is encrypted using RSA (asymmetric encryption)
+Encrypted message + encrypted key sent to server
+Server forwards encrypted data
+Receiver decrypts:
+RSA → retrieves AES key
+AES → retrieves original message
+
+5. Implementation:
+RSA keys are generated in the browser using Web Crypto API
+AES-GCM is used for secure message encryption
+Flask-SocketIO enables real-time communication
+Messages are transmitted in encrypted format only
+
+6. Results:
+Messages are successfully encrypted before transmission
+Server cannot access plaintext messages
+Multiple users can communicate in real-time
+Decryption happens only on client side
+
+7. Screenshots:
+Project Structure
+Encryption Test Output
+User Interface
+Decrypted Message
+Server Terminal (no readable message)
+Multi-user Chat
+
+8. Conclusion:
+The project successfully demonstrates a secure chat system using End-to-End Encryption. It ensures confidentiality, integrity, and privacy of communication. The implementation highlights the importance of client-side encryption in modern secure messaging systems.
+
+9. Future Improvements:
+User authentication system
+Private messaging
+Group chat support
+Database integration
+Improved UI/UX
